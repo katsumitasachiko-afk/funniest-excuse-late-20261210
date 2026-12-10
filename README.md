@@ -12,17 +12,17 @@ The output text is exactly 87 ASCII characters; `entry.txt` is exactly 88 UTF-8 
 
 ## Run it
 
-Use Python 3.13. No dependencies need to be installed.
+Use Node.js 22 (22.18 or newer). No dependencies need to be installed.
 
 ```sh
-python3 main.py
+node main.ts
 ```
 
-The runner reads `sentence.txt` beside the script, checks for one nonblank ASCII line of 1–119 characters, and writes UTF-8 `entry.txt` with one closing line feed. It creates the output directory when needed and defaults to `output/` beside the script. Set `MAKEFUN_OUTPUT_DIR` to override that directory; relative paths are also resolved from the script's location. The runner is deterministic, uses only the Python standard library, and makes no network requests.
+The TypeScript runner finds `sentence.txt` from its own script location, validates one nonblank ASCII line of 1–119 characters without a line ending, and writes `entry.txt` as UTF-8 with one final line feed. It then reads the file back and checks that its bytes exactly match the intended output. The output directory is created when needed and defaults to `output/` beside the script. Set `MAKEFUN_OUTPUT_DIR` to choose another directory; relative paths are resolved from the script location as well. Execution is deterministic, uses only the Node.js standard library, and makes no network requests.
 
 ## Verification
 
-- Two local runs with Python 3.12.3, launched from different working directories, produced byte-identical `entry.txt` files: 88 bytes each, with one line of 87 characters.
+- Two runs before adding the read-back check and two afterward used Node.js 22.23.5, temporary output overrides, and a different working directory with the default output directory. All four produced byte-identical `entry.txt` files: 88 UTF-8 bytes each, containing one line of 87 characters and one final line feed.
 
 [Read the research](RESEARCH.md).
 
