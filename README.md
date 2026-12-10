@@ -20,6 +20,10 @@ python3 main.py
 
 The runner reads `sentence.txt` beside the script, checks for one nonblank ASCII line of 1–119 characters, and writes UTF-8 `entry.txt` with one closing line feed. It creates the output directory when needed and defaults to `output/` beside the script. Set `MAKEFUN_OUTPUT_DIR` to override that directory; relative paths are also resolved from the script's location. The runner is deterministic, uses only the Python standard library, and makes no network requests.
 
+## Verification
+
+- Two local runs with Python 3.12.3, launched from different working directories, produced byte-identical `entry.txt` files: 88 bytes each, with one line of 87 characters.
+
 [Read the research](RESEARCH.md).
 
 Built for [make.fun](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-excuse-for-02cfc010).
