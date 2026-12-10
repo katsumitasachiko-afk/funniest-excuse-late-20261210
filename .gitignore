@@ -1,0 +1,6 @@
+output/
+__pycache__/
+*.py[cod]
+.verification/
+oc-prompt.txt
+sol-build.log
